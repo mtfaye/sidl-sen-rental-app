@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SIDL SEN – Transparence du Marché Locatif à Dakar</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #004aad;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        .main-container {
+            margin: 30px;
+        }
+        #loader {
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    SIDL SEN – Plateforme de Transparence du Marché Locatif à Dakar
+</header>
+
+<div class="main-container">
+
+    <!-- Message de succès -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert alert-success" role="alert">
+          {{ messages[0] }}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="row">
+
+        <!-- FORMULAIRE -->
+        <div class="col-md-7">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="mb-3">Soumettre une Information Locative</h4>
+
+                    <form action="/submit" method="POST">
+
+                        <!-- Prénom / Deuxième prénom / Nom -->
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Prénom :</label>
+                                <input type="text" class="form-control" name="prenom" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Deuxième prénom :</label>
+                                <input type="text" class="form-control" name="deuxieme_prenom">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Nom :</label>
+                                <input type="text" class="form-control" name="nom" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Bailleur (propriétaire ou agence) :</label>
+                            <input type="text" class="form-control" name="bailleur" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Quartier :</label>
+                            <input type="text" class="form-control" name="quartier" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Adresse complète :</label>
+                            <input type="text" class="form-control" name="adresse" required>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Type de logement :</label>
+                                <select class="form-select" name="type_logement" required>
+                                    <option>Appartement</option>
+                                    <option>Studio</option>
+                                    <option>Chambre</option>
+                                    <option>Maison</option>
+                                    <option>Villa</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre de chambres :</label>
+                                <input type="number" class="form-control" name="chambres" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Loyer mensuel (FCFA) :</label>
+                                <input type="number" class="form-control" name="loyer" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Durée du bail (mois) :</label>
+                                <input type="number" class="form-control" name="duree_bail" required>
+                            </div>
+                        </div>
+
+                        <!-- Meublé + Utilités -->
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <label class="form-label">Meublé :</label>
+                                <select class="form-select" name="meuble">
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Électricité incluse :</label>
+                                <select class="form-select" name="electricite">
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Eau incluse :</label>
+                                <select class="form-select" name="eau">
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Internet inclus :</label>
+                                <select class="form-select" name="internet">
+                                    <option>Oui</option>
+                                    <option>Non</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Date d’entrée :</label>
+                            <input type="date" class="form-control" name="date_entree">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Commentaires :</label>
+                            <textarea class="form-control" name="commentaires" rows="3"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Soumettre</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATISTIQUES -->
+        <div class="col-md-5">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h4>Indicateurs du Marché Locatif</h4>
+
+                    <p><strong>Total des annonces :</strong> {{ total_listings }}</p>
+                    <p><strong>Loyer moyen :</strong> {{ avg_rent }} FCFA</p>
+                    <p><strong>Type le plus courant :</strong> {{ common_type }}</p>
+                    <p><strong>Chambres moyennes :</strong> {{ avg_rooms }}</p>
+
+                    <h5 class="mt-3">Quartiers les plus soumis</h5>
+                    <ul>
+                        {% for n, count in top_neighborhoods %}
+                            <li>{{ n }} — {{ count }} annonces</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tableau des dernières annonces -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5>Dernières annonces</h5>
+                    <table class="table table-sm table-striped">
+                        <thead>
+                            <tr>
+                                <th>Quartier</th>
+                                <th>Loyer</th>
