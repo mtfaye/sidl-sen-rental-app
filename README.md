@@ -21,7 +21,7 @@ loyer moyen, type de logement le plus courant, quartiers les plus soumis, etc.
 Ajoute ici une capture d’écran de ton application :
 
 ```md
-![Aperçu de la page SIDL SEN](screenshot.png)
+![Aperçu de la page SIDL SEN](webpage-main.jpg)
 
 📂 ## Structure du projet
 
