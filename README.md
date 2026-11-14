@@ -18,12 +18,10 @@ loyer moyen, type de logement le plus courant, quartiers les plus soumis, etc.
 
 ## 📸 Aperçu de la page
 
-Ajoute ici une capture d’écran de ton application :
-
 ```md
 ![Aperçu de la page SIDL SEN](webpage-main.jpg)
 
-📂 ## Structure du projet
+## 📂 Structure du projet
 
 rental_app/
 │── app.py
@@ -34,7 +32,7 @@ rental_app/
 │── data/
       └── rentals.csv   (créé automatiquement après la première soumission)
 
-📦 ## Fichier requirements.txt
+## 📦 Fichier requirements.txt
 blinker==1.7.0
 click==8.1.7
 Flask==3.0.0
@@ -43,7 +41,7 @@ Jinja2==3.1.3
 MarkupSafe==2.1.5
 Werkzeug==3.0.1
 
-🚀 ## Installation et exécution
+## 🚀 Installation et exécution
 
 1. Cloner le projet
 git clone https://github.com/<ton-utilisateur>/<ton-repo>.git

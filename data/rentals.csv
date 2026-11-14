@@ -1,2 +1,1 @@
-prenom,deuxieme_prenom,nom,bailleur,quartier,adresse,type_logement,chambres,loyer,duree_bail,meuble,electricite,eau,internet,date_entree,commentaires
-Taha,,Faye,Senlogement,Cices Foire,123 rue croissant,Appartement,2,200000,12,Oui,Oui,Oui,Oui,2025-09-01,Logement au 3e étage
+prenom,deuxieme_prenom,nom,bailleur,quartier,adresse,type_logement,chambres,loyer,duree_bail,meuble,electricite,eau,internet,date_entree,commentaires,surface
